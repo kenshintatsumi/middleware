@@ -39,10 +39,10 @@ function Page() {
     <PageWrapper
       title={
         <FlexBox gap1 alignCenter>
-          Teams
+          チーム
         </FlexBox>
       }
-      pageTitle="Teams"
+      pageTitle="チーム"
       showEvenIfNoTeamSelected
       hideAllSelectors
     >

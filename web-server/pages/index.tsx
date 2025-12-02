@@ -27,7 +27,7 @@ function Overview() {
       </Head>
       <FlexBox p={4} col fit gap1>
         <Line white big>
-          Please wait while we load the session for you...
+          セッションを読み込んでいます。しばらくお待ちください...
         </Line>
         <LinearProgress />
       </FlexBox>

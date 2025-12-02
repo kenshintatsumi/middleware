@@ -45,7 +45,7 @@ export const GitlabIntegrationCard = () => {
     <FlexBox relative>
       {isGitlabIntegrated && (
         <FlexBox
-          title="Linked"
+          title="連携済み"
           sx={{
             position: 'absolute',
             right: '-6px',
@@ -100,29 +100,28 @@ export const GitlabIntegrationCard = () => {
                   link.gitlab();
                   return;
                 }
-                const shouldExecute = window.confirm(
-                  'Are you sure you want to unlink?'
-                );
+                const shouldExecute =
+                  window.confirm('連携を解除してもよろしいですか？');
                 if (shouldExecute) {
                   localLoading.true();
                   await unlink
                     .gitlab()
                     .then(() => {
-                      enqueueSnackbar('Gitlab unlinked successfully', {
+                      enqueueSnackbar('Gitlabの連携を解除しました', {
                         variant: 'success'
                       });
                     })
                     .then(async () => dispatch(fetchCurrentOrg()))
                     .catch((e) => {
                       console.error('Failed to unlink Gitlab', e);
-                      enqueueSnackbar('Failed to unlink Gitlab', {
+                      enqueueSnackbar('Gitlabの連携解除に失敗しました', {
                         variant: 'error'
                       });
                     })
                     .finally(localLoading.false);
                 }
               }}
-              label={!isGitlabIntegrated ? 'Link' : 'Unlink'}
+              label={!isGitlabIntegrated ? '連携' : '連携解除'}
               bgOpacity={!isGitlabIntegrated ? 0.45 : 0.25}
               endIcon={
                 isLoading ? (

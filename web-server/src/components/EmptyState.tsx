@@ -28,8 +28,8 @@ export const EmptyState: FC<EmptyStateProps> = ({
   ...props
 }) => {
   const { mailtoLink } = useDebug(
-    'No data in app',
-    'Hi, I am not seeing any data in the app, but I think I should be seeing something here.'
+    'アプリにデータがありません',
+    'こんにちは、アプリにデータが表示されていませんが、ここに何か表示されるべきだと思います。'
   );
 
   useEffect(() => {
@@ -56,30 +56,29 @@ export const EmptyState: FC<EmptyStateProps> = ({
         >
           {!noImage && <EmptyStateSvg />}
           <Line white bold big>
-            {title || 'We came up with... nothing!'}
+            {title || '何も見つかりませんでした'}
           </Line>
-          <Line>{desc || "There's no data to see here"}</Line>
+          <Line>{desc || 'ここに表示するデータがありません'}</Line>
           {children}
           <Line tiny mt={2}>
-            If you think this shouldn't be the case, reach out to us using the{' '}
+            これが正しくないと思われる場合は、{' '}
             <Line
               underline
               component={FlexBox}
               title={
                 <FlexBox col>
                   <Line color="black" bold>
-                    You should see it in the bottom right corner of the window.
+                    ウィンドウの右下隅に表示されるはずです。
                   </Line>
                   <Line color="black" tiny>
-                    In case you don't, your adblocker may have blocked it, and
-                    you can use the "contact us" link
+                    表示されない場合は、広告ブロッカーによってブロックされている可能性があります。「お問い合わせ」リンクをご利用ください
                   </Line>
                 </FlexBox>
               }
             >
-              help widget
+              ヘルプウィジェット
             </Line>
-            , or{' '}
+            からお問い合わせいただくか、{' '}
             <a
               color="inherit"
               {...OPEN_IN_NEW_TAB_PROPS}
@@ -90,7 +89,7 @@ export const EmptyState: FC<EmptyStateProps> = ({
               href={mailtoLink}
             >
               <Line color="info" bold underline>
-                click here to contact us
+                こちらをクリックしてお問い合わせください
               </Line>
             </a>
           </Line>
@@ -101,17 +100,17 @@ export const EmptyState: FC<EmptyStateProps> = ({
 };
 
 export const useDebug = (
-  error = 'Something went wrong',
-  desc = '<<Enter error description>>'
+  error = '問題が発生しました',
+  desc = '<<エラーの説明を入力>>'
 ) => {
   const router = useRouter();
 
   const debugData = useMemo(
     () =>
       Object.entries({
-        Page: router.asPath,
-        'Time of error': new Date().toString(),
-        Environment: process.env.NEXT_PUBLIC_APP_ENVIRONMENT
+        ページ: router.asPath,
+        エラー発生時刻: new Date().toString(),
+        環境: process.env.NEXT_PUBLIC_APP_ENVIRONMENT
       })
         .map(([key, value]) => `${key}: ${value}`)
         .join('\n'),

@@ -99,7 +99,7 @@ export const MeanTimeToRestoreCard = () => {
         <FlexBox justifyBetween paddingX={2} alignCenter>
           <FlexBox gap1 alignCenter>
             <Line white huge bold py={1}>
-              Mean Time to Recovery
+              平均復旧時間
             </Line>
             <FlexBox
               onClick={(e) => {
@@ -108,7 +108,7 @@ export const MeanTimeToRestoreCard = () => {
             >
               <MetricExternalRead
                 link={`https://www.middlewarehq.com/blog/mttr-deep-dive-a-technical-guide-for-engineering-managers-leaders`}
-                label="Mean Time to Recovery"
+                label="平均復旧時間"
               />
             </FlexBox>
           </FlexBox>
@@ -161,7 +161,7 @@ export const MeanTimeToRestoreCard = () => {
             {canShowMTRData ? (
               <FlexBox justifyCenter sx={{ width: '100%' }} col gap1>
                 <Line bigish medium color={meanTimeToRestoreProps.color}>
-                  Avg time to restore
+                  平均復旧時間
                 </Line>
                 <FlexBox gap={2} alignCenter>
                   <Line
@@ -206,7 +206,7 @@ export const MeanTimeToRestoreCard = () => {
                   color={meanTimeToRestoreProps.color}
                 >
                   <Line underline dotted>
-                    See details
+                    詳細を表示
                   </Line>{' '}
                   {'->'}
                 </Line>
@@ -215,8 +215,8 @@ export const MeanTimeToRestoreCard = () => {
               <FlexBox gap1 col>
                 <ErrorOutlineRoundedIcon fontSize="large" color="warning" />
                 <FlexBox col width={'50%'}>
-                  <Line huge>No incidents reported</Line>
-                  <Line small>Hence Time to Recovery is unavailable </Line>
+                  <Line huge>インシデントが報告されていません</Line>
+                  <Line small>そのため復旧時間は利用できません</Line>
                 </FlexBox>
               </FlexBox>
             ) : (

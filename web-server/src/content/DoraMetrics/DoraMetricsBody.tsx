@@ -93,8 +93,8 @@ export const DoraMetricsBody = () => {
   if (isErrored)
     return (
       <SomethingWentWrong
-        error="Dora metrics data could not be loaded"
-        desc="Hey there! Sorry about that, the intern that was supposed to deliver your metrics got lost on the way"
+        error="DORAメトリクスデータを読み込めませんでした"
+        desc="申し訳ありません。メトリクスの取得中にエラーが発生しました"
       />
     );
   if (!firstLoadDone) return <MiniLoader label={getRandomLoadMsg()} />;
@@ -104,12 +104,12 @@ export const DoraMetricsBody = () => {
       return (
         <EmptyState
           type="NO_DATA_IN_DORA_METRICS"
-          title="Dora's not exploring today"
-          desc="We couldn't find any data to present. Perhaps you need to configure team repos."
+          title="表示するデータがありません"
+          desc="データが見つかりませんでした。チームリポジトリの設定が必要かもしれません。"
         >
           <Link passHref href={ROUTES.TEAMS.PATH}>
             <Button variant="contained" size="small">
-              Check Team Repos
+              チームリポジトリを確認
             </Button>
           </Link>
           <FixedContentRefreshLoader show={isLoading} />
@@ -130,12 +130,12 @@ export const DoraMetricsBody = () => {
               addPage({
                 page: {
                   ui: 'ai_analysis',
-                  title: 'Analyse your Dora Metrics with AI of your choice'
+                  title: 'お好みのAIでDORAメトリクスを分析'
                 }
               })
             }
           >
-            AI Analysis
+            AI分析
           </AiButton>
           <DoraMetricsConfigurationSettings />
         </FlexBox>
@@ -161,9 +161,9 @@ export const DoraMetricsBody = () => {
         <FlexBox gap={4}>
           <FlexBox col width="150px">
             <Line big bold white>
-              Classifications
+              分類
             </Line>
-            <Line tiny>Hover to see what each classification means</Line>
+            <Line tiny>各分類の意味はホバーで確認できます</Line>
           </FlexBox>
           <ClassificationPills />
         </FlexBox>
@@ -285,9 +285,9 @@ export const LoaderCore: FC<{
           {loading && <LoadingWrapper />}
         </FlexBox>
         <Line color={'#1AE579'} medium big>
-          Calculating Dora
+          DORA計算中
         </Line>
-        <Line>We’re processing your data, it usually takes ~ 5 mins</Line>
+        <Line>データを処理しています。通常約5分かかります</Line>
       </FlexBox>
       <FlexBox p={2} flex1 />
     </FlexBox>

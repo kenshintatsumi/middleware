@@ -10,7 +10,7 @@ function Integrations() {
   return (
     <>
       <Head>
-        <title>Server Admin</title>
+        <title>サーバー管理</title>
       </Head>
     </>
   );

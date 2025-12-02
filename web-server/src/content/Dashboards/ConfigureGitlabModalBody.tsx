@@ -60,12 +60,12 @@ export const ConfigureGitlabModalBody: FC<{
   const handleSubmission = useCallback(async () => {
     try {
       if (!token.value) {
-        setScopeError('Please enter a valid token');
+        setScopeError('有効なトークンを入力してください');
         throw Error('Empty token');
       }
 
       if (customDomain.value && !checkDomainWithRegex(customDomain.value)) {
-        setDomainError('Please enter a valid domain');
+        setDomainError('有効なドメインを入力してください');
         throw Error('Invalid domain');
       }
     } catch (e) {
@@ -81,7 +81,7 @@ export const ConfigureGitlabModalBody: FC<{
       .then(async (response) => {
         const res = getMissingGitLabScopes(response.scopes);
         if (res.length) {
-          throw new Error(`Token is missing scopes: ${res.join(', ')}`);
+          throw new Error(`トークンに不足しているスコープ: ${res.join(', ')}`);
         }
       })
       .then(async () => {
@@ -91,7 +91,7 @@ export const ConfigureGitlabModalBody: FC<{
           });
         } catch (e: any) {
           throw new Error(
-            `Failed to link Gitlab${e?.message ? `: ${e?.message}` : ''}`,
+            `Gitlabの連携に失敗しました${e?.message ? `: ${e?.message}` : ''}`,
             e
           );
         }
@@ -103,7 +103,7 @@ export const ConfigureGitlabModalBody: FC<{
             org_id: orgId
           })
         );
-        enqueueSnackbar('Gitlab linked successfully', {
+        enqueueSnackbar('Gitlabが正常に連携されました', {
           variant: 'success',
           autoHideDuration: 2000
         });
@@ -139,7 +139,7 @@ export const ConfigureGitlabModalBody: FC<{
     <FlexBox gap2>
       <FlexBox gap={2} minWidth={'400px'} col>
         <FlexBox>
-          Enter your Gitlab token below{' '}
+          下記にGitlabトークンを入力してください{' '}
           <Line bigish ml={1 / 2} error>
             *
           </Line>
@@ -161,7 +161,7 @@ export const ConfigureGitlabModalBody: FC<{
             onChange={(e) => {
               handleTokenChange(e.currentTarget.value);
             }}
-            label="Gitlab Personal Access Token"
+            label="Gitlab個人アクセストークン"
             type="password"
           />
           <Line error tiny mt={1}>
@@ -172,7 +172,7 @@ export const ConfigureGitlabModalBody: FC<{
         <FlexBox fullWidth minHeight={'80px'} col>
           <FlexBox gap2 col>
             <FlexBox alignBase gap1>
-              Custom domain
+              カスタムドメイン
             </FlexBox>
             <TextField
               id="gitlab-custom-domain"
@@ -191,8 +191,8 @@ export const ConfigureGitlabModalBody: FC<{
               onChange={(e) => handleDomainChange(e.currentTarget.value)}
               label={
                 isDomainInputFocus.value || customDomain.value
-                  ? 'Custom Domain'
-                  : '(Optional)'
+                  ? 'カスタムドメイン'
+                  : '(オプション)'
               }
               onFocus={isDomainInputFocus.true}
               onBlur={isDomainInputFocus.false}
@@ -214,7 +214,7 @@ export const ConfigureGitlabModalBody: FC<{
                     textUnderlineOffset: '2px'
                   }}
                 >
-                  Generate new classic token
+                  新しいクラシックトークンを生成
                 </Line>
               </Link>
               <Line ml={'5px'}>{' ->'}</Line>
@@ -224,16 +224,16 @@ export const ConfigureGitlabModalBody: FC<{
 
         <FlexBox justifyBetween alignCenter mt={'auto'}>
           <FlexBox col sx={{ opacity: 0.8 }}>
-            <Line>Learn more about Gitlab</Line>
+            <Line>Gitlabについて詳しく</Line>
             <Line>
-              Personal Access Token (PAT)
+              個人アクセストークン (PAT)
               <Link
                 ml={1 / 2}
                 href="https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                here
+                こちら
               </Link>
             </Line>
           </FlexBox>
@@ -243,7 +243,7 @@ export const ConfigureGitlabModalBody: FC<{
               variant="contained"
               onClick={handleSubmission}
             >
-              Confirm
+              確認
             </LoadingButton>
           </FlexBox>
         </FlexBox>
@@ -328,12 +328,12 @@ const TokenPermissions = () => {
               transform: 'translate(-50%, -50%)'
             }}
           >
-            <Line secondary>Loading...</Line>
+            <Line secondary>読み込み中...</Line>
           </FlexBox>
         )}
       </div>
       <Line tiny secondary sx={{ opacity: imageLoaded.value ? 1 : 0 }}>
-        Scroll to see all required permissions
+        スクロールして必要な権限をすべて確認
       </Line>
     </FlexBox>
   );

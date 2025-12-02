@@ -123,7 +123,7 @@ export const WeeklyDeliveryVolumeCard = () => {
         <FlexBox justifyBetween paddingX={2} alignCenter>
           <FlexBox gap1 alignCenter>
             <Line white huge bold py={1}>
-              Deployment Frequency
+              デプロイ頻度
             </Line>
             <FlexBox
               onClick={(e) => {
@@ -132,7 +132,7 @@ export const WeeklyDeliveryVolumeCard = () => {
             >
               <MetricExternalRead
                 link={`https://www.middlewarehq.com/blog/is-deployment-frequency-the-goldilocks-zone-for-software-delivery`}
-                label="Delivery Volume"
+                label="デリバリー量"
               />
             </FlexBox>
           </FlexBox>
@@ -196,7 +196,7 @@ export const WeeklyDeliveryVolumeCard = () => {
             >
               <FlexBox justifyCenter sx={{ width: '100%' }} col>
                 <Line bigish medium color={deploymentFrequencyProps.color}>
-                  Deployments / {deploymentFrequencyProps.interval}
+                  デプロイ / {deploymentFrequencyProps.interval}
                 </Line>
                 <FlexBox gap={2} alignCenter>
                   <Line
@@ -265,10 +265,10 @@ export const WeeklyDeliveryVolumeCard = () => {
                       dotted
                     >
                       {deploymentFrequencyProps.count || totalDeployments
-                        ? `See details ->`
+                        ? `詳細を表示 ->`
                         : deploymentsConfigured
-                        ? `Nothing was deployed between ${dateRangeLabel}`
-                        : `Deployments not configured for any repos. Configure here ->`}
+                        ? `${dateRangeLabel}の間にデプロイはありませんでした`
+                        : `リポジトリにデプロイが設定されていません。こちらで設定 ->`}
                     </Line>
                   </Line>
 
@@ -291,7 +291,7 @@ export const WeeklyDeliveryVolumeCard = () => {
                         }}
                         color={deploymentFrequencyProps.color}
                       >
-                        {totalDeployments} total deployments
+                        {totalDeployments} 件の合計デプロイ
                       </Line>
                     </FlexBox>
                   )}

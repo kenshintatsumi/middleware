@@ -11,10 +11,10 @@ import { useOverlayPage } from '../OverlayPageContext';
 import { Line } from '../Text';
 
 const serviceTitle: Record<ServiceNames, string> = {
-  [ServiceNames.API_SERVER]: 'Backend Server',
-  [ServiceNames.REDIS]: 'Redis Database',
-  [ServiceNames.POSTGRES]: 'Postgres Database',
-  [ServiceNames.SYNC_SERVER]: 'Sync Server'
+  [ServiceNames.API_SERVER]: 'バックエンドサーバー',
+  [ServiceNames.REDIS]: 'Redisデータベース',
+  [ServiceNames.POSTGRES]: 'Postgresデータベース',
+  [ServiceNames.SYNC_SERVER]: '同期サーバー'
 };
 
 const serviceColor: Record<ServiceNames, string> = {
@@ -66,7 +66,7 @@ export const SystemStatus: FC = () => {
     addPage({
       page: {
         ui: 'system_logs',
-        title: `${serviceTitle[serviceName]} Logs`,
+        title: `${serviceTitle[serviceName]}のログ`,
         props: { serviceName }
       }
     });
@@ -75,7 +75,7 @@ export const SystemStatus: FC = () => {
   return (
     <FlexBox col gap={2} padding={'16px'}>
       <Line bold white huge marginBottom={2}>
-        System Status
+        システムステータス
       </Line>
       <Divider sx={{ mb: 2, backgroundColor: theme.colors.secondary.light }} />
       {loading ? (
@@ -121,7 +121,7 @@ export const SystemStatus: FC = () => {
                   <FlexBox col relative fullWidth flexGrow={1}>
                     <FlexBox alignCenter fullWidth paddingTop={'8px'}>
                       <Line semibold white>
-                        Status:{' '}
+                        ステータス:{' '}
                         <span
                           style={{
                             color: isUp
@@ -129,7 +129,7 @@ export const SystemStatus: FC = () => {
                               : theme.colors.error.main
                           }}
                         >
-                          {isUp ? 'Healthy' : 'Not Operational'}
+                          {isUp ? '正常' : '動作していません'}
                         </span>
                       </Line>
                     </FlexBox>

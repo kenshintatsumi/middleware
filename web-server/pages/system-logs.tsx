@@ -17,11 +17,11 @@ function Service() {
     <PageWrapper
       title={
         <FlexBox gap={1} alignCenter>
-          System logs
+          システムログ
         </FlexBox>
       }
       hideAllSelectors
-      pageTitle="System logs"
+      pageTitle="システムログ"
       showEvenIfNoTeamSelected={true}
       isLoading={loading}
     >

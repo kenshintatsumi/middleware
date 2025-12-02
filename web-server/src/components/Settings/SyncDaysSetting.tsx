@@ -43,13 +43,13 @@ export const SyncDaysSetting: FC = () => {
     );
     if (res.meta.requestStatus === 'rejected') {
       handleDiscard();
-      return enqueueSnackbar('Default sync days update failed', {
+      return enqueueSnackbar('デフォルト同期日数の更新に失敗しました', {
         variant: 'error',
         autoHideDuration: 2000
       });
     }
     enqueueSnackbar(
-      'Default sync days updated successfully. The data will be synced shortly.',
+      'デフォルト同期日数が正常に更新されました。データは間もなく同期されます。',
       {
         variant: 'success',
         autoHideDuration: 3000
@@ -76,7 +76,7 @@ export const SyncDaysSetting: FC = () => {
   return (
     <FlexBox col gap2>
       <Line bold white fontSize="20px">
-        Organization Settings
+        組織設定
       </Line>
 
       <Divider />
@@ -85,11 +85,10 @@ export const SyncDaysSetting: FC = () => {
           <FlexBox gap1 alignCenter justifyBetween>
             <FlexBox col flexGrow={1}>
               <Line big bold>
-                Sync Days
+                同期日数
               </Line>
               <Box>
-                Select the number of past days to load; more days may increase
-                sync time.
+                読み込む過去の日数を選択してください。日数が多いほど同期時間が長くなる場合があります。
               </Box>
             </FlexBox>
 
@@ -100,15 +99,15 @@ export const SyncDaysSetting: FC = () => {
                   const days = Number(e.target.value);
                   if (isNaN(days)) return;
                   if (days < initialSyncDays)
-                    setError('Less than current sync days not allowed');
+                    setError('現在の同期日数より少なくすることはできません');
                   else if (days > MAXIMUM_SYNC_DAYS)
                     setError(
-                      `Sync days cannot be more than ${MAXIMUM_SYNC_DAYS}`
+                      `同期日数は${MAXIMUM_SYNC_DAYS}日を超えることはできません`
                     );
                   else setError('');
                   syncDays.set(days);
                 }}
-                placeholder="Default sync days"
+                placeholder="デフォルト同期日数"
                 sx={{ minWidth: '240px' }}
                 autoComplete="off"
                 error={Boolean(error)}
@@ -134,7 +133,7 @@ export const SyncDaysSetting: FC = () => {
               }}
               onClick={handleDiscard}
             >
-              Discard
+              破棄
             </Button>
             <LoadingButton
               type="submit"
@@ -150,7 +149,7 @@ export const SyncDaysSetting: FC = () => {
               }}
               onClick={handleSave}
             >
-              Save
+              保存
             </LoadingButton>
           </FlexBox>
         </>
