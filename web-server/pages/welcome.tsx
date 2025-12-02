@@ -104,10 +104,10 @@ const OnboardingContent = () => {
               </FlexBox>
               <FlexBox col>
                 <Line sx={{ fontSize: '22px' }} semibold white>
-                  Welcome
+                  ようこそ
                 </Line>
                 <Line sx={{ fontSize: '14px', opacity: '60%' }} white>
-                  We’re your partner in productivity
+                  生産性向上のパートナーです
                 </Line>
               </FlexBox>
               <FlexBox col gap={'16px'}>
@@ -138,7 +138,7 @@ const OnboardingContent = () => {
                   });
                 }}
               >
-                Continue
+                続ける
               </Button>
             </FlexBox>
           </FlexBox>
@@ -149,9 +149,9 @@ const OnboardingContent = () => {
 };
 
 const featureList = [
-  'Get your DORA metrics',
-  'Most detailed open source DORA app',
-  'Create teams and get team-wise insights'
+  'DORAメトリクスを取得',
+  '最も詳細なオープンソースDORAアプリ',
+  'チームを作成してチーム別のインサイトを取得'
 ];
 
 const Bullet = () => {

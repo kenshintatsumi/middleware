@@ -35,11 +35,11 @@ function Integrations() {
       <PageWrapper
         title={
           <FlexBox gap1 alignCenter>
-            Integrations
+            連携
           </FlexBox>
         }
         hideAllSelectors
-        pageTitle="Integrations"
+        pageTitle="連携"
         showEvenIfNoTeamSelected={true}
         isLoading={isLoading}
       >
@@ -144,7 +144,7 @@ const Content = () => {
     <FlexBox col gap2 fill>
       <FlexBox justifyBetween height={'52px'} alignCenter gap2>
         <Line white fontSize={'24px'}>
-          Link your Code Services to view Dora Metrics for your team
+          コードサービスを連携してチームのDORAメトリクスを表示
         </Line>
         {showDoraCTA && (
           <Button
@@ -153,7 +153,7 @@ const Content = () => {
             sx={{ flexShrink: 0 }}
           >
             <FlexBox centered fullWidth p={2 / 3}>
-              Continue to Dora {'->'}
+              DORAへ進む {'->'}
             </FlexBox>
           </Button>
         )}
@@ -167,10 +167,10 @@ const Content = () => {
       {showCreationCTA && (
         <FlexBox mt={'56px'} col fit alignStart>
           <Line fontSize={'24px'} semibold white>
-            Make a team to get started!
+            チームを作成して始めましょう！
           </Line>
           <Line fontSize={'16px'} mt="9px">
-            Just add the team's name, add repos and you're good to go.
+            チーム名を追加し、リポジトリを追加するだけで準備完了です。
           </Line>
           <Button
             variant="contained"
@@ -180,7 +180,7 @@ const Content = () => {
             size="large"
           >
             <FlexBox gap1>
-              <Line white>Create Team</Line>
+              <Line white>チームを作成</Line>
             </FlexBox>
           </Button>
         </FlexBox>
@@ -192,12 +192,12 @@ const Content = () => {
             <InfoRounded fontSize="small" />
             <FlexBox col>
               <Line>
-                <Line bold>Initiate force sync</Line> will force a sync of all
-                linked integrations.
+                <Line bold>強制同期を開始</Line>すると、すべての連携済み
+                サービスを強制的に同期します。
               </Line>
               <Line tiny secondary>
-                This is useful if you want to view updated data right now,
-                instead of waiting for the next sync cycle.
+                次の同期サイクルを待たずに、今すぐ更新されたデータを
+                表示したい場合に便利です。
               </Line>
             </FlexBox>
           </FlexBox>
@@ -229,7 +229,7 @@ const Content = () => {
                 .finally(forceSyncing.false);
             }}
           >
-            Initiate Force Sync
+            強制同期を開始
           </LoadingButton>
         </FlexBox>
       )}

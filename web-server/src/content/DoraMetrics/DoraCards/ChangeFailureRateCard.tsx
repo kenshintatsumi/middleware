@@ -126,7 +126,7 @@ export const ChangeFailureRateCard = () => {
         <FlexBox justifyBetween paddingX={2} alignCenter>
           <FlexBox gap1 alignCenter>
             <Line white huge bold py={1}>
-              Change Failure Rate
+              変更失敗率
             </Line>
             <FlexBox
               onClick={(e) => {
@@ -135,7 +135,7 @@ export const ChangeFailureRateCard = () => {
             >
               <MetricExternalRead
                 link={`https://www.middlewarehq.com/blog/how-to-reduce-change-failure-rate-build-bulletproof-software-delivery-process`}
-                label="Change Failure Rate"
+                label="変更失敗率"
               />
             </FlexBox>
           </FlexBox>
@@ -188,7 +188,7 @@ export const ChangeFailureRateCard = () => {
             {canShowIncidentsData ? (
               <FlexBox justifyCenter sx={{ width: '100%' }} col gap1>
                 <Line bigish medium color={changeFailureRateProps.color}>
-                  Avg. failure rate
+                  平均失敗率
                 </Line>
                 <FlexBox gap={2} alignCenter>
                   <Line
@@ -248,9 +248,9 @@ export const ChangeFailureRateCard = () => {
                     >
                       {changeFailureRateProps.avgWeeklyDeploymentFrequency
                         ? totalFailureIncidents
-                          ? `See details ->`
+                          ? `詳細を表示 ->`
                           : null
-                        : `Due to no deployments between ${dateRangeLabel}`}
+                        : `${dateRangeLabel}の間にデプロイがないため`}
                     </Line>
                   </Line>
                   {Boolean(totalFailureIncidents) && (
@@ -279,7 +279,7 @@ export const ChangeFailureRateCard = () => {
                         }}
                         color={changeFailureRateProps.color}
                       >
-                        {totalFailureIncidents} total incidents
+                        {totalFailureIncidents} 件の合計インシデント
                       </Line>
                     </FlexBox>
                   )}

@@ -81,7 +81,7 @@ const TeamsCRUD: FC<CRUDProps> = ({ onSave, onDiscard }) => {
           width={'900px'}
         >
           {isEditing && !editingTeam?.name ? (
-            <FlexBox>No team selected</FlexBox>
+            <FlexBox>チームが選択されていません</FlexBox>
           ) : (
             <>
               <Heading />
@@ -96,7 +96,7 @@ const TeamsCRUD: FC<CRUDProps> = ({ onSave, onDiscard }) => {
   );
 };
 
-export const Loader: FC<{ label?: string }> = ({ label = 'Loading...' }) => {
+export const Loader: FC<{ label?: string }> = ({ label = '読み込み中...' }) => {
   return (
     <FlexBox alignCenter gap2>
       <CircularProgress size="20px" />
@@ -107,7 +107,7 @@ export const Loader: FC<{ label?: string }> = ({ label = 'Loading...' }) => {
 
 const Heading = () => {
   const { isEditing, editingTeam } = useTeamCRUD();
-  const heading = isEditing ? 'Edit a team' : 'Create a team';
+  const heading = isEditing ? 'チームを編集' : 'チームを作成';
 
   return (
     <FlexBox col>
@@ -116,13 +116,13 @@ const Heading = () => {
       </Line>
       {isEditing ? (
         <Line>
-          Currently editing{' '}
+          編集中:{' '}
           <Line info semibold>
             {editingTeam?.name}
           </Line>{' '}
         </Line>
       ) : (
-        <Line>Create a team to generate metric insights</Line>
+        <Line>メトリクスインサイトを生成するためのチームを作成</Line>
       )}
     </FlexBox>
   );
@@ -140,16 +140,16 @@ const TeamName = () => {
     <FlexBox col gap={2} relative>
       <FlexBox col>
         <Line big semibold>
-          Team Name
+          チーム名
         </Line>
-        <Line>Choose a name for your team</Line>
+        <Line>チームの名前を選択してください</Line>
       </FlexBox>
 
       <FlexBox>
         <TextField
           value={teamName}
           onChange={handleTeamNameChange}
-          placeholder="Enter team name"
+          placeholder="チーム名を入力"
           error={showTeamNameError}
           sx={{ width: '260px', minWidth: '260px' }}
           onBlur={raiseTeamNameError}
@@ -201,7 +201,7 @@ const TeamRepos: FC = () => {
 
   const openBatchImportModal = useCallback(() => {
     const modal = addModal({
-      title: 'Batch Import Repositories',
+      title: 'リポジトリを一括インポート',
       body: (
         <BatchImportModal
           existing={selectedRepos}
@@ -224,19 +224,19 @@ const TeamRepos: FC = () => {
     <FlexBox col gap={2}>
       <FlexBox col>
         <Line big semibold>
-          Add Repositories
+          リポジトリを追加
         </Line>
-        <Line>Select repositories for this team using name or link</Line>
+        <Line>名前またはリンクを使用してこのチームのリポジトリを選択</Line>
       </FlexBox>
       <Box display="flex" alignItems="center" gap={2}>
         <Autocomplete
           noOptionsText={
             !searchQuery.value
-              ? 'Start typing to search...'
-              : 'No repositories found'
+              ? '検索するには入力を開始...'
+              : 'リポジトリが見つかりません'
           }
           loading={loadingRepos}
-          loadingText="Loading repos..."
+          loadingText="リポジトリを読み込み中..."
           onBlur={raiseTeamRepoError}
           disableCloseOnSelect
           disableClearable
@@ -262,11 +262,11 @@ const TeamRepos: FC = () => {
               {...params}
               label={
                 selectedRepos.length ? (
-                  `${selectedRepos.length} selected`
+                  `${selectedRepos.length} 件選択中`
                 ) : !searchFocus.value ? (
                   <AnimatedInputWrapper />
                 ) : (
-                  'Search for org/repo'
+                  '組織/リポジトリを検索'
                 )
               }
               error={teamRepoError}
@@ -327,14 +327,14 @@ const TeamRepos: FC = () => {
           renderTags={() => null}
         />
         <Line small italic color="textSecondary">
-          or
+          または
         </Line>
         <Button
           variant="outlined"
           onClick={openBatchImportModal}
           sx={{ whiteSpace: 'nowrap' }}
         >
-          Import Bulk Repositories
+          リポジトリを一括インポート
         </Button>
       </Box>
       <DisplayRepos />
@@ -361,16 +361,19 @@ const ActionTray: FC<CRUDProps> = ({
       <FlexBox
         onClick={() => {
           if (!teamName) {
-            return enqueueSnackbar('Please enter a team name', {
+            return enqueueSnackbar('チーム名を入力してください', {
               variant: 'error',
               autoHideDuration: 2000
             });
           }
           if (!selectedRepos.length) {
-            return enqueueSnackbar('Please select at least one repository', {
-              variant: 'error',
-              autoHideDuration: 2000
-            });
+            return enqueueSnackbar(
+              '少なくとも1つのリポジトリを選択してください',
+              {
+                variant: 'error',
+                autoHideDuration: 2000
+              }
+            );
           }
         }}
       >
@@ -385,7 +388,7 @@ const ActionTray: FC<CRUDProps> = ({
             }
           }}
         >
-          {isSaveLoading ? <CircularProgress size={'18px'} /> : 'Save'}
+          {isSaveLoading ? <CircularProgress size={'18px'} /> : '保存'}
         </Button>
       </FlexBox>
       <Button
@@ -396,7 +399,7 @@ const ActionTray: FC<CRUDProps> = ({
           onDiscard(onDiscardCallBack);
         }}
       >
-        Discard
+        破棄
       </Button>
     </FlexBox>
   );
@@ -429,9 +432,9 @@ const DisplayRepos: FC = () => {
         <Table size="small">
           <TableHead>
             <TableRow>
-              <TableCell sx={{ px: 2 }}>Repo</TableCell>
-              <TableCell sx={{ px: 1 }}>Deployed Via</TableCell>
-              <TableCell align="right">Action</TableCell>
+              <TableCell sx={{ px: 2 }}>リポジトリ</TableCell>
+              <TableCell sx={{ px: 1 }}>デプロイ方法</TableCell>
+              <TableCell align="right">アクション</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -478,8 +481,7 @@ const DisplayRepos: FC = () => {
                   <FlexBox alignCenter gap={1 / 2}>
                     <InfoIcon fontSize="small" />
                     <Line italic>
-                      Workflow changes will apply to all teams using these
-                      repos.
+                      ワークフローの変更は、これらのリポジトリを使用するすべてのチームに適用されます。
                     </Line>
                   </FlexBox>
                 </TableCell>
@@ -496,7 +498,7 @@ const DisplayRepos: FC = () => {
             count={pageCount}
             onChange={(_, p) => setPage(p)}
             size="small"
-            aria-label="Repository list pagination"
+            aria-label="リポジトリリストのページネーション"
             showFirstButton
             showLastButton
           />
@@ -507,14 +509,14 @@ const DisplayRepos: FC = () => {
 };
 const options = [
   {
-    label: 'PR Merge',
+    label: 'PRマージ',
     value: DeploymentSources.PR_MERGE,
-    title: 'This repo considers merges as deployments for this team'
+    title: 'このリポジトリはマージをこのチームのデプロイとみなします'
   },
   {
-    label: 'Workflow',
+    label: 'ワークフロー',
     value: DeploymentSources.WORKFLOW,
-    title: 'This repo is deployed via CI for this team'
+    title: 'このリポジトリはこのチームのCIを通じてデプロイされます'
   }
 ];
 
@@ -528,19 +530,21 @@ const DeploymentSourceSelector: FC<{ repo: BaseRepo }> = ({ repo }) => {
         col
         title={
           repo.provider === Integration.GITLAB ? (
-            <Line>Gitlab repos only support PR merge deployments for now</Line>
+            <Line>
+              Gitlabリポジトリは現在PRマージデプロイのみサポートしています
+            </Line>
           ) : (
             ''
           )
         }
       >
-        <InputLabel>Source</InputLabel>
+        <InputLabel>ソース</InputLabel>
         <Select
           disabled={repo.provider === Integration.GITLAB}
           value={deploySource}
           onChange={() => {}}
           size="small"
-          input={<OutlinedInput label="Source" margin="dense" />}
+          input={<OutlinedInput label="ソース" margin="dense" />}
         >
           {options.map((source) => {
             return (

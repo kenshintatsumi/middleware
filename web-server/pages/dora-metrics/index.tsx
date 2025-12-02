@@ -21,10 +21,10 @@ function Page() {
     <PageWrapper
       title={
         <FlexBox gap1 alignCenter>
-          DORA metrics
+          DORAメトリクス
         </FlexBox>
       }
-      pageTitle="DORA metrics"
+      pageTitle="DORAメトリクス"
       isLoading={isLoading}
       teamDateSelectorMode="single"
     >

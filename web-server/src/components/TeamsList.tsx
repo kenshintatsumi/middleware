@@ -85,7 +85,7 @@ export const TeamsList = () => {
       />
       {!teamsArrayFiltered.length && teamsArray.length ? (
         <FlexBox fullWidth>
-          <Line secondary>No teams found</Line>
+          <Line secondary>チームが見つかりません</Line>
         </FlexBox>
       ) : null}
       <FlexBox relative>
@@ -151,7 +151,7 @@ const SearchFilter: FC<{
                 padding: '3px'
               }
             }}
-            placeholder="Search"
+            placeholder="検索"
           />
         </FlexBox>
         <FlexBox flex1 alignCenter gap={HORIZONTAL_SPACE}>
@@ -166,7 +166,7 @@ const SearchFilter: FC<{
               }}
             >
               <FlexBox centered gap1 fullWidth>
-                <Add fontSize="small" /> Add new team
+                <Add fontSize="small" /> 新しいチームを追加
               </FlexBox>
             </Button>
           </FlexBox>
@@ -177,7 +177,7 @@ const SearchFilter: FC<{
               variant="contained"
             >
               <FlexBox centered fullWidth>
-                Continue to Dora {'->'}
+                DORAへ進む {'->'}
               </FlexBox>
             </Button>
           </FlexBox>
@@ -300,7 +300,7 @@ const TeamCard: React.FC<TeamCardProps> = ({ team, onEdit, onView }) => {
                   title={<FlexBox maxWidth={'250px'}>{tooltipRepos}</FlexBox>}
                 >
                   <Line info sx={{ ml: 10 }}>
-                    +{assignedReposToTeam.length - VISIBLE_REPOS_COUNT} more
+                    +{assignedReposToTeam.length - VISIBLE_REPOS_COUNT} 件
                   </Line>
                 </FlexBox>
               )}
@@ -315,7 +315,7 @@ const TeamCard: React.FC<TeamCardProps> = ({ team, onEdit, onView }) => {
             onClick={() => onView(team)}
             startIcon={<DoraIcon style={{ width: 20, height: 20 }} />}
           >
-            View DORA Metrics
+            DORAメトリクスを表示
           </Button>
         </FlexBox>
       </FlexBox>
@@ -350,14 +350,14 @@ const MoreOptions = ({ teamId }: { teamId: ID }) => {
       )
         .then((res) => {
           if (res.meta.requestStatus === 'fulfilled') {
-            enqueueSnackbar('Team deleted successfully', {
+            enqueueSnackbar('チームが正常に削除されました', {
               variant: 'success',
               autoHideDuration: 2000
             });
             dispatch(fetchTeams({ org_id: orgId }));
             handleCloseMenu();
           } else {
-            enqueueSnackbar('Failed to delete team', {
+            enqueueSnackbar('チームの削除に失敗しました', {
               variant: 'error',
               autoHideDuration: 2000
             });
@@ -409,7 +409,7 @@ const MoreOptions = ({ teamId }: { teamId: ID }) => {
             <FlexBox onClick={cancelMenu.true} gap1 alignCenter fullWidth>
               <Delete fontSize="small" color="error" />
               <Line semibold error>
-                Delete team
+                チームを削除
               </Line>
             </FlexBox>
             {cancelMenu.value && (
@@ -421,8 +421,7 @@ const MoreOptions = ({ teamId }: { teamId: ID }) => {
                     whiteSpace: 'normal'
                   }}
                 >
-                  Are you sure you want to delete this team? This action cannot
-                  be undone.
+                  このチームを削除してもよろしいですか？この操作は元に戻せません。
                 </Line>
                 <FlexBox fullWidth justifyBetween gap2 my={1}>
                   <Button
@@ -433,7 +432,7 @@ const MoreOptions = ({ teamId }: { teamId: ID }) => {
                       handleCloseMenu();
                     }}
                   >
-                    Cancel
+                    キャンセル
                   </Button>
                   <Button
                     size="small"
@@ -442,7 +441,7 @@ const MoreOptions = ({ teamId }: { teamId: ID }) => {
                       handleTeamDeletion(teamId);
                     }}
                   >
-                    Delete
+                    削除
                   </Button>
                 </FlexBox>
               </FlexBox>
@@ -457,14 +456,14 @@ const MoreOptions = ({ teamId }: { teamId: ID }) => {
 const EditTeam = ({ teamId, onEdit }: { teamId: ID; onEdit: () => void }) => {
   const { addPage } = useOverlayPage();
   return (
-    <FlexBox title={'Edit team'} pointer ml={1 / 2}>
+    <FlexBox title={'チームを編集'} pointer ml={1 / 2}>
       <Edit
         fontSize="small"
         onClick={() => {
           onEdit();
           addPage({
             page: {
-              title: 'Edit team',
+              title: 'チームを編集',
               ui: 'team_edit',
               props: {
                 teamId

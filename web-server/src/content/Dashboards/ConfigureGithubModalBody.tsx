@@ -58,14 +58,14 @@ export const ConfigureGithubModalBody: FC<{
 
   const handleSubmission = useCallback(async () => {
     if (!token.value) {
-      setError('Please enter a valid token');
+      setError('有効なトークンを入力してください');
       return;
     }
     if (
       customDomain.value &&
       !checkDomainWithRegex(customDomain.valueRef.current)
     ) {
-      setDomainError('Please enter a valid domain');
+      setDomainError('有効なドメインを入力してください');
       return;
     }
 
@@ -76,7 +76,7 @@ export const ConfigureGithubModalBody: FC<{
         customDomain.valueRef.current
       );
       if (!isValid) {
-        setError('Invalid token');
+        setError('無効なトークン');
         return;
       }
 
@@ -85,7 +85,7 @@ export const ConfigureGithubModalBody: FC<{
         customDomain.valueRef.current
       );
       if (missingScopes.length > 0) {
-        setError(`Token is missing scopes: ${missingScopes.join(', ')}`);
+        setError(`トークンに不足しているスコープ: ${missingScopes.join(', ')}`);
         return;
       }
 
@@ -95,13 +95,13 @@ export const ConfigureGithubModalBody: FC<{
 
       dispatch(fetchCurrentOrg());
       dispatch(fetchTeams({ org_id: orgId }));
-      enqueueSnackbar('Github linked successfully', {
+      enqueueSnackbar('Githubが正常に連携されました', {
         variant: 'success',
         autoHideDuration: 2000
       });
       onClose();
     } catch (e: any) {
-      setError(e.message || 'Unknown error');
+      setError(e.message || '不明なエラー');
       console.error(e);
     } finally {
       isLoading.false();
@@ -130,7 +130,7 @@ export const ConfigureGithubModalBody: FC<{
   return (
     <FlexBox gap2>
       <FlexBox gap={2} minWidth={'400px'} col>
-        <FlexBox>Enter you Github token below.</FlexBox>
+        <FlexBox>下記にGithubトークンを入力してください。</FlexBox>
         <FlexBox fullWidth minHeight={'80px'} col>
           <TextField
             onKeyDown={(e) => {
@@ -149,7 +149,7 @@ export const ConfigureGithubModalBody: FC<{
             onChange={(e) => {
               handleChange(e.currentTarget.value);
             }}
-            label="Github Personal Access Token"
+            label="Github個人アクセストークン"
             type="password"
           />
           <Line error tiny mt={1}>
@@ -168,7 +168,7 @@ export const ConfigureGithubModalBody: FC<{
                     textUnderlineOffset: '2px'
                   }}
                 >
-                  Generate new classic token
+                  新しいクラシックトークンを生成
                 </Line>
               </Link>
               <Line ml={'5px'}>{' ->'}</Line>
@@ -177,7 +177,7 @@ export const ConfigureGithubModalBody: FC<{
         </FlexBox>
         <FlexBox gap2 col>
           <FlexBox alignBase gap1>
-            Custom domain
+            カスタムドメイン
           </FlexBox>
           <TextField
             id="github-custom-domain"
@@ -196,14 +196,14 @@ export const ConfigureGithubModalBody: FC<{
             onChange={(e) => handleDomainChange(e.currentTarget.value)}
             label={
               isDomainInputFocus.value || customDomain.value
-                ? 'Custom Domain'
-                : '(Optional)'
+                ? 'カスタムドメイン'
+                : '(オプション)'
             }
             onFocus={isDomainInputFocus.true}
             onBlur={isDomainInputFocus.false}
             helperText={
               isDomainInputFocus.value || customDomain.value
-                ? 'Example: https://github.mycompany.com'
+                ? '例: https://github.mycompany.com'
                 : ''
             }
             placeholder="https://github.mycompany.com"
@@ -215,16 +215,16 @@ export const ConfigureGithubModalBody: FC<{
 
         <FlexBox justifyBetween alignCenter mt={'auto'}>
           <FlexBox col sx={{ opacity: 0.8 }}>
-            <Line>Learn more about Github</Line>
+            <Line>Githubについて詳しく</Line>
             <Line>
-              Personal Access Token (PAT)
+              個人アクセストークン (PAT)
               <Link
                 ml={1 / 2}
                 href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                here
+                こちら
               </Link>
             </Line>
           </FlexBox>
@@ -234,7 +234,7 @@ export const ConfigureGithubModalBody: FC<{
               variant="contained"
               onClick={handleSubmission}
             >
-              Confirm
+              確認
             </LoadingButton>
           </FlexBox>
         </FlexBox>
@@ -324,12 +324,12 @@ const TokenPermissions = () => {
               transform: 'translate(-50%, -50%)'
             }}
           >
-            <Line secondary>Loading...</Line>
+            <Line secondary>読み込み中...</Line>
           </FlexBox>
         )}
       </div>
       <Line tiny secondary sx={{ opacity: imageLoaded.value ? 1 : 0 }}>
-        Scroll to see all required permissions
+        スクロールして必要な権限をすべて確認
       </Line>
     </FlexBox>
   );

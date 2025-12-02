@@ -45,7 +45,7 @@ export const GithubIntegrationCard = () => {
     <FlexBox relative>
       {isGithubIntegrated && (
         <FlexBox
-          title="Linked"
+          title="連携済み"
           sx={{
             position: 'absolute',
             right: '-6px',
@@ -100,29 +100,28 @@ export const GithubIntegrationCard = () => {
                   link.github();
                   return;
                 }
-                const shouldExecute = window.confirm(
-                  'Are you sure you want to unlink?'
-                );
+                const shouldExecute =
+                  window.confirm('連携を解除してもよろしいですか？');
                 if (shouldExecute) {
                   localLoading.true();
                   await unlink
                     .github()
                     .then(() => {
-                      enqueueSnackbar('Github unlinked successfully', {
+                      enqueueSnackbar('Githubの連携を解除しました', {
                         variant: 'success'
                       });
                     })
                     .then(async () => dispatch(fetchCurrentOrg()))
                     .catch((e) => {
                       console.error('Failed to unlink Github', e);
-                      enqueueSnackbar('Failed to unlink Github', {
+                      enqueueSnackbar('Githubの連携解除に失敗しました', {
                         variant: 'error'
                       });
                     })
                     .finally(localLoading.false);
                 }
               }}
-              label={!isGithubIntegrated ? 'Link' : 'Unlink'}
+              label={!isGithubIntegrated ? '連携' : '連携解除'}
               bgOpacity={!isGithubIntegrated ? 0.45 : 0.25}
               endIcon={
                 isLoading ? (

@@ -23,11 +23,11 @@ function Settings() {
       <PageWrapper
         title={
           <FlexBox gap1 alignCenter>
-            Settings
+            設定
           </FlexBox>
         }
         hideAllSelectors
-        pageTitle="Settings"
+        pageTitle="設定"
         showEvenIfNoTeamSelected={true}
         isLoading={isLoading}
       >

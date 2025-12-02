@@ -126,7 +126,7 @@ export const ChangeTimeCard = () => {
           <FlexBox gap1 alignCenter justifyBetween fullWidth>
             <FlexBox alignCenter gap1>
               <Line white huge bold py={1}>
-                Lead Time for Changes
+                変更のリードタイム
               </Line>
               <FlexBox
                 onClick={(e) => {
@@ -135,7 +135,7 @@ export const ChangeTimeCard = () => {
               >
                 <MetricExternalRead
                   link={`https://www.middlewarehq.com/blog/lead-time-optimization-101-unlock-software-engineering-efficiency`}
-                  label={'Lead Time for Changes'}
+                  label={'変更のリードタイム'}
                 >
                   {isSufficientDataAvailable &&
                     !isAllAssignedReposHaveDeploymentsConfigured && (
@@ -186,7 +186,7 @@ export const ChangeTimeCard = () => {
                                   variant="outlined"
                                   sx={{ width: 'fit-content' }}
                                 >
-                                  Configure deployment workflows here
+                                  デプロイメントワークフローを設定
                                 </Button>
                               </Link>
                             )}
@@ -221,7 +221,7 @@ export const ChangeTimeCard = () => {
                                   variant="outlined"
                                   sx={{ width: 'fit-content' }}
                                 >
-                                  Modify deployment workflows here
+                                  デプロイメントワークフローを変更
                                 </Button>
                               </Link>
                             )}
@@ -288,7 +288,7 @@ export const ChangeTimeCard = () => {
             {isSufficientDataAvailable ? (
               <FlexBox justifyCenter sx={{ width: '100%' }} col>
                 <Line bigish medium color={activeModeProps.color}>
-                  {'Avg. lead time'}
+                  {'平均リードタイム'}
                 </Line>
                 <FlexBox gap={2} alignCenter>
                   <Line
@@ -335,7 +335,7 @@ export const ChangeTimeCard = () => {
                     color={activeModeProps.color}
                   >
                     <Line underline dotted>
-                      See details
+                      詳細を表示
                     </Line>{' '}
                     {'->'}
                   </Line>
@@ -343,7 +343,7 @@ export const ChangeTimeCard = () => {
               </FlexBox>
             ) : isCodeProviderIntegrationEnabled ? (
               <Line huge display="flex" whiteSpace="pre" alignItems="center">
-                <ErrorOutlineRoundedIcon /> Insufficient data
+                <ErrorOutlineRoundedIcon /> データが不足しています
               </Line>
             ) : (
               <MissingDORAProviderLink type="CODE" />
